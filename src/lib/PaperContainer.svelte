@@ -64,32 +64,32 @@
 
 <!-- eslint-disable svelte/no-at-html-tags -- all {@html} renders trusted build-time content from papers.yaml and local SVG assets (not user input) -->
 
-{#snippet author(name: string, last: boolean)}
+{#snippet author(name: string)}
     {#if name === PORTFOLIO_OWNER}
-        <span class="font-bold">{name}</span>{last ? '' : ', '}
+        <span class="font-bold">{name}</span>
     {:else}
-        <span>{name}</span>{last ? '' : ','}
+        <span>{name}</span>
     {/if}
 {/snippet}
 
-{#snippet authorLink(name: string, link: string | undefined, last: boolean)}
+{#snippet authorLink(name: string, link: string | undefined)}
     {#if link}
-        <a href={link} class="text-primary link">{name}</a>{last ? '' : ', '}
+        <a href={link} class="text-primary link">{name}</a>
     {:else}
-        {@render author(name, last)}
+        {@render author(name)}
     {/if}
 {/snippet}
 
-{#snippet authorLinkAffilliation(name: string, link: string | undefined, affiliation: string | undefined, last: boolean)}
+{#snippet authorLinkAffilliation(name: string, link: string | undefined, affiliation: string | undefined)}
     {#if affiliation}
         <span class="pointer-fine:tooltip pointer-fine:tooltip-accent pointer-fine:tooltip-bottom">
-            <span class="tooltip-content not-pointer-fine:hidden">
+            <span class="tooltip-content not-pointer-fine:hidden select-none">
                 {@html affiliation.replaceAll(',', ',<br>').replaceAll(';', '<br><hr style="margin: 0.25rem;">')}
             </span>
-            {@render authorLink(name, link, last)}
+            {@render authorLink(name, link)}
         </span>
     {:else}
-        {@render authorLink(name, link, last)}
+        {@render authorLink(name, link)}
     {/if}
 {/snippet}
 
@@ -170,9 +170,7 @@
                 <br>
 
                 {#each paper.authors as author, authorIdx (author.name)}
-                <span class="mr-0.5">
-                    {@render authorLinkAffilliation(author.name, author.link, author.affiliation, authorIdx === paper.authors.length - 1)}
-                </span>
+                    <span>{@render authorLinkAffilliation(author.name, author.link, author.affiliation)}</span>{authorIdx < paper.authors.length - 1 ? ', ' : ''}
                 {/each}
             </div>
             <p class="py-6">
