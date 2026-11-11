@@ -8,12 +8,14 @@
     import bibTexUrl from "$lib/data/papers/vel-perception/bibtex.bib?url";
     import bibTexSource from "$lib/data/papers/vel-perception/bibtex.bib?raw";
     import AuthorsBlock from "$lib/AuthorsBlock.svelte";
+    import YouTubeEmbed, {youTubeId} from "$lib/YouTubeEmbed.svelte";
 
     import Download from "@lucide/svelte/icons/download";
     import Copy from "@lucide/svelte/icons/copy";
 
     let { data } = $props();
     let paper = $derived(data.paper);
+    let videoId = $derived(youTubeId(paper.links?.Video));
 
     const copyBibTex = () => {
         navigator.clipboard.writeText(bibTexSource.trim());
@@ -88,6 +90,9 @@
                     {@html paper.short_abstract}
                 {/if}
             </p>
+            {#if videoId}
+                <YouTubeEmbed {videoId} title={`Video for ${paper.title}`}/>
+            {/if}
 
             <h3>Experimental Design</h3>
             <p class="text-justify">

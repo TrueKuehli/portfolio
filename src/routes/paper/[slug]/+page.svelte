@@ -1,5 +1,6 @@
 <script lang="ts">
     import AuthorsBlock from "$lib/AuthorsBlock.svelte";
+    import YouTubeEmbed, {youTubeId} from "$lib/YouTubeEmbed.svelte";
     import Copy from "@lucide/svelte/icons/copy"
     import Download from "@lucide/svelte/icons/download";
     import {theme} from "$lib/theme.svelte.js";
@@ -13,6 +14,7 @@
 
     let { data } = $props();
     let paper = $derived(data.paper);
+    let videoId = $derived(youTubeId(paper.links?.Video));
     let paperBanner = $derived(paper.thumbnail.banner || paper.thumbnail.img);
     let paperBannerDark = $derived(paper.thumbnail.banner_dark || null);
 
@@ -104,6 +106,9 @@
                     {@html paper.short_abstract}
                 {/if}
             </p>
+            {#if videoId}
+                <YouTubeEmbed {videoId} title={`Video for ${paper.title}`}/>
+            {/if}
             {#if bibTex}
                 <h3 id="citation">Citation</h3>
                 <div class="grid">
